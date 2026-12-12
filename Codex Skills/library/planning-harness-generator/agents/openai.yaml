@@ -1,0 +1,4 @@
+interface:
+  display_name: "기획 하네스 생성"
+  short_description: "기획 중심의 가벼운 프로젝트 하네스를 생성합니다"
+  default_prompt: "Use $planning-harness-generator to create a lightweight planning harness for this project."

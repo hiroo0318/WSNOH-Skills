@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>AX서포터즈 카드뉴스 템플릿 v2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* ===== 템플릿 기본 (수정 금지: 크기·테두리·상단 바·색·글꼴) ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Pretendard,"Noto Sans CJK KR",sans-serif;background:#eee;padding:20px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+[data-unit="전사"]{--c:#0D87F0;--pt:#0D87F0}
+[data-unit="베네피아본부"]{--c:#FF7A00;--pt:#FF7A00}
+[data-unit="제휴마케팅1본부"]{--c:#DE4C70;--pt:#DE4168}
+[data-unit="제휴마케팅2본부"]{--c:#6042F4;--pt:#3617CE}
+[data-unit="경영기획본부"]{--c:#3AA325;--pt:#3AA325}
+.card{width:720px;height:900px;background:var(--c);padding:30px;flex:none}
+.card .in{width:660px;height:840px;background:#fff;position:relative;overflow:hidden}
+.top{position:absolute;left:30px;right:30px;top:30px;height:46px;display:flex;align-items:center}
+.tag{height:46px;padding:0 21px 0 20px;border-radius:23px;background:var(--c);color:#fff;font-weight:700;font-size:24px;line-height:48px;white-space:nowrap}
+.line{flex:1;height:4px;background:#333;margin:0 22px 0 21px;position:relative;top:-2px}
+.brand{font-weight:700;font-size:24px;color:#333;line-height:1;white-space:nowrap}
+.title{position:absolute;top:111px;left:0;right:0;text-align:center;font-weight:800;font-size:50px;line-height:1;color:#333;transform:scaleX(1.05);transform-origin:center;white-space:nowrap}
+.body{position:absolute;left:40px;right:40px;top:120px;bottom:40px;color:#333}
+.title ~ .body{top:200px}
+.body h3{font-size:36px;font-weight:800;line-height:1.3;margin-bottom:24px}
+.body p,.body li{font-size:28px;font-weight:500;line-height:1.6}
+.body .hl{color:var(--c);font-weight:700}
+.thumb{width:720px;background:var(--c);position:relative;color:#fff;flex:none}
+.thumb.t360{height:360px}.thumb.t510{height:510px}
+.pill{position:absolute;left:40px;top:40px;height:68px;width:177px;border-radius:34px;background:#fff;color:var(--pt);font-weight:700;font-size:40px;line-height:68px;text-align:center;white-space:nowrap}
+.unit{position:absolute;right:41px;font-weight:700;line-height:1;white-space:nowrap}
+.t360 .unit{top:43px;font-size:32px}
+.t510 .unit{top:50px;font-size:40px}
+.t510 .pill{color:var(--c)}
+.ttl{position:absolute;left:40px;font-weight:800;transform:scaleX(1.06);transform-origin:left top;white-space:nowrap}
+.t360 .ttl{top:126px;font-size:57px;line-height:70px}
+.t510 .ttl{top:125px;font-size:74px;line-height:86px}
+.body h3{text-align:center;font-size:44px;line-height:1.25;margin:14px 0 30px}
+.body .sub{text-align:center;font-size:23px;font-weight:500;color:#333;line-height:1.5;margin:-14px 0 26px}
+.body p.c{text-align:center}
+.title.multi{white-space:normal;font-size:44px;line-height:1.25;padding:0 40px;transform:none;top:110px}
+.title.multi ~ .body{top:250px}
+.title.multi.l3 ~ .body{top:305px}
+.callout-dotted{border:3px dotted #00CAE0;border-radius:20px;background:#F2FBFD;padding:26px 30px;margin:0 0 24px}
+.callout-dotted p{text-align:center;font-size:24px;line-height:1.7}
+.callout-dotted p+p{margin-top:10px}
+.callout-dotted.left p{text-align:left}
+.chip{display:inline-block;height:40px;line-height:40px;padding:0 16px;border-radius:20px;background:#666;color:#fff;font-size:22px;font-weight:700;margin:6px 0 8px}
+.chip.blue{background:#0D87F0}.chip.orange{background:#FF7A00}.chip.green{background:#3AA325}.chip.unit{background:var(--c)}
+.chip+p{margin-bottom:16px}
+.num-list{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.num-item{display:flex;align-items:flex-start;gap:16px}
+.num-circle{flex:none;width:36px;height:36px;border-radius:50%;background:#FF7A00;color:#fff;font-weight:800;font-size:20px;line-height:36px;text-align:center;margin-top:2px}
+.num-item .txt{font-size:25px;font-weight:500;line-height:1.5}
+.num-item .txt b{display:block;font-weight:700;margin-bottom:2px}
+.check-list{display:flex;flex-direction:column;gap:26px;margin-top:8px}
+.check-item{display:flex;align-items:flex-start;gap:18px}
+.check-icon{flex:none;width:40px;height:40px;border-radius:50%;background:#3DBE8C;position:relative}
+.check-icon::after{content:'';position:absolute;left:12px;top:17px;width:17px;height:9px;border-left:4px solid #fff;border-bottom:4px solid #fff;transform:rotate(-45deg)}
+.check-item .txt{font-size:26px;font-weight:500;line-height:1.5;padding-top:2px}
+.def-list{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.def-item .lbl{display:inline-block;font-size:24px;font-weight:700;color:var(--c);background:linear-gradient(transparent 60%,#FFF06B 60%);line-height:1.1;margin-bottom:8px}
+.def-item .desc{font-size:25px;font-weight:500;line-height:1.5}
+.mark{background:linear-gradient(transparent 55%,#FFF06B 55%);font-weight:700}
+.tip-bar{background:#EAF4FC;border-radius:16px;padding:20px 26px;margin-top:24px;text-align:center;font-size:23px;font-weight:500;color:#333;line-height:1.5}
+.cta-pill{background:#00CAE0;color:#fff;border-radius:999px;padding:24px 30px;margin-top:24px;text-align:center;font-size:26px;font-weight:700;line-height:1.4}
+.bottom{position:absolute;left:0;right:0;bottom:0;margin-top:0}
+.illust{display:flex;justify-content:center;align-items:flex-end;height:320px;margin-top:10px}
+.illust img{max-height:100%;max-width:100%}
+
+/* ===== 도식 보조 스타일 (필요한 것만 골라 써도 됨) ===== */
+
+/* ── 이번 회차 전용 도식 (템플릿 CSS는 그대로, 아래는 추가만) ── */
+.num-badge{display:block;text-align:center;margin-bottom:14px}
+.num-badge span{display:inline-block;height:44px;line-height:44px;padding:0 24px;border-radius:22px;background:#00CAE0;color:#fff;font-size:24px;font-weight:800}
+.batt{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:20px;vertical-align:middle}
+.batt .cell{width:50px;height:24px;border:3px solid #333;border-radius:6px;padding:2px;position:relative;display:block}
+.batt .cell::after{content:'';position:absolute;right:-8px;top:5px;width:5px;height:8px;background:#333;border-radius:0 2px 2px 0}
+.batt .cell i{display:block;height:100%;border-radius:2px}
+.alert{display:flex;align-items:center;gap:14px;margin:18px auto 0;width:max-content;padding:14px 22px;border:3px solid #E5484D;border-radius:14px;background:#FFF5F5;font-size:24px;font-weight:700}
+.alert .ex{width:34px;height:34px;border-radius:50%;background:#E5484D;color:#fff;text-align:center;line-height:34px;font-weight:800;font-size:22px;flex:none}
+.win{border:3px solid #DCE6F2;border-radius:18px;overflow:hidden;background:#fff}
+.win .wh{height:46px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#F3F7FC;border-bottom:3px solid #DCE6F2;font-size:21px;font-weight:700;color:#333}
+.win .wh .dot{width:12px;height:12px;border-radius:50%;background:#C9D6E6;display:block}
+.win .wh .sp{flex:1}
+.win .wb{padding:16px;display:flex;flex-direction:column;gap:10px}
+.bub{height:18px;border-radius:9px;background:#E9EEF5;width:80%}
+.bub.s{width:55%}.bub.r{align-self:flex-end;width:65%;background:#D8EAFB}
+.win .warn{margin-top:4px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:#FFF0F0;border:2px solid #F3B7B7;color:#C62F35;font-size:21px;font-weight:700}
+.stages{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:6px 0 0}
+.stage{width:150px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.stage .stack{width:150px;height:150px;border:3px solid #DCE6F2;border-radius:16px;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;background:#fff}
+.stage .stack b{display:block;height:8px;border-radius:4px;background:#D8EAFB}
+.stage .stack b:nth-child(odd){background:#E9EEF5;width:80%}
+.stage .cap{font-size:20px;font-weight:700;color:#666}
+.stages .arw{width:26px;height:5px;background:#FF7A00;border-radius:3px;position:relative;margin-bottom:96px;flex:none}
+.stages .arw::after{content:'';position:absolute;right:-5px;top:-7px;border:9px solid transparent;border-left:12px solid #FF7A00;border-right:0}
+.rooms{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 22px}
+.rooms .big{flex:1.1}
+.rooms .smalls{flex:1;display:flex;flex-direction:column;gap:10px}
+.rooms .smalls .win .wh{height:40px;font-size:20px}
+.rooms .smalls .win .wh i{width:12px;height:12px;border-radius:50%;background:#00CAE0;display:block}
+.rooms .big .wb{gap:7px;padding:12px 16px}
+.rooms .big .bub{height:12px}
+.rarw{flex:none;width:30px;height:6px;background:#FF7A00;border-radius:3px;position:relative}
+.rarw::after{content:'';position:absolute;right:-6px;top:-8px;border:11px solid transparent;border-left:14px solid #FF7A00;border-right:0}
+.cmp{border-radius:18px;padding:16px 22px 18px;margin-bottom:16px}
+.cmp.bad{background:#FFF5F5;border:3px solid #F3B7B7}
+.cmp.good{background:#F2FBF6;border:3px solid #BFE8D2}
+.cmp .hd{display:flex;align-items:center;justify-content:space-between}
+.cmp .hd .chip{margin:0}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.flow span{background:#fff;border:2px solid #F3B7B7;border-radius:20px;padding:4px 14px;font-size:21px;font-weight:700}
+.flow em{font-style:normal;color:#E5484D;font-weight:800;font-size:20px}
+.cmp p{font-size:24px;line-height:1.5;font-weight:500}
+.cmp.good p{font-weight:700;margin-top:10px}
+.setrow{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:2px solid #EEF2F7}
+.setrow:last-child{border-bottom:0}
+.setrow .nm{font-size:23px;font-weight:700}
+.setrow .ds{font-size:19px;color:#777;font-weight:500;margin-top:2px}
+.setrow .grow{flex:1}
+.radio{width:26px;height:26px;border-radius:50%;border:3px solid #BFC9D6;flex:none;position:relative}
+.radio.on{border-color:#0D87F0}.radio.on::after{content:'';position:absolute;inset:4px;border-radius:50%;background:#0D87F0}
+.ltag{font-size:18px;font-weight:700;padding:3px 10px;border-radius:12px;color:#fff;margin-left:8px;vertical-align:middle}
+.ltag.lite{background:#3DBE8C}.ltag.heavy{background:#FF7A00}
+.tog{width:62px;height:34px;border-radius:17px;background:#CFD6DF;position:relative;flex:none}
+.tog::after{content:'';position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tog.on{background:#3DBE8C}.tog.on::after{left:32px}
+.tog-lbl{font-size:18px;font-weight:700;color:#999;width:34px;text-align:right}
+.tog-lbl.on{color:#3DBE8C}
+.side{display:flex;align-items:flex-end;gap:16px}
+.side .l{flex:1;min-width:0}
+.side .r{flex:none;display:flex;align-items:flex-end}
+.side .r img{display:block}
+.xb{display:inline-flex;align-items:center;gap:10px;position:relative;background:#F3F7FC;border:3px solid #DCE6F2;border-radius:24px 24px 24px 6px;padding:10px 20px;font-size:24px;font-weight:700;margin:0 0 12px}
+.xb .x{width:30px;height:30px;border-radius:50%;background:#E5484D;color:#fff;text-align:center;line-height:30px;font-size:20px;font-weight:800;flex:none}
+.side-txt{font-size:24px !important;line-height:1.6 !important}
+
+</style>
+</head>
+<body>
+<!--
+  사용법
+  1) {{본부}} → 전사 / 베네피아본부 / 제휴마케팅1본부 / 제휴마케팅2본부 / 경영기획본부
+  2) 썸네일 2개 + 표지 1개 + 본문 카드(원고 카드 수만큼)를 남기고 {{...}}를 채운다
+  3) 캐릭터는 <div class="illust"><img src="../characters/char_….png" alt="장면"></div> 로 넣는다 (카드당 1개)
+  4) 각 요소를 DPR 1로 캡처: #thumb360(720×360) #thumb510(720×510) #cover #card01 … (720×900)
+  예시는 example_token_v2.html 참고
+-->
+<div class="thumb t360" id="thumb360" data-unit="{{본부}}"><span class="pill">AI팁 {{회차 2자리}}</span><span class="unit">{{본부}}</span><div class="ttl">{{제목 1줄}}<br>{{제목 2줄}}</div></div>
+<div class="thumb t510" id="thumb510" data-unit="{{본부}}"><span class="pill">AI팁 {{회차 2자리}}</span><span class="unit">{{본부}}</span><div class="ttl">{{제목 1줄}}<br>{{제목 2줄}}</div></div>
+<div class="card" id="cover" data-unit="{{본부}}"><div class="in">
+  <div class="top"><span class="tag">{{본부}}</span><span class="line"></span><span class="brand">AX서포터즈</span></div>
+  <div class="title multi">{{표지 제목 (줄바꿈은 <br>)}}</div>
+  <div class="body"><p class="c">{{카피}}</p><div class="illust"><img src="../characters/char_womanA_01.png" alt="장면"></div></div>
+</div></div>
+<div class="card" id="card01" data-unit="{{본부}}"><div class="in">
+  <div class="top"><span class="tag">{{본부}}</span><span class="line"></span><span class="brand">AX서포터즈</span></div>
+  <div class="body"><h3>{{소제목}}</h3><p>{{본문 (줄바꿈은 <br>)}}</p><div class="tip-bar bottom">{{한 줄 요약 (선택)}}</div></div>
+</div></div>
+</body>
+</html>
